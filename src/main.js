@@ -102,7 +102,7 @@ async function visit(i) {
     const dir = camera.position.clone().sub(controls.target).normalize().multiplyScalar(9); if (!calm) { flyTo(n.pos.clone().add(dir), n.pos.clone(), 1.1); await wait(850); } }
   $('veil').classList.add('on'); await wait(calm ? 0 : 330); fly = null; controls.enabled = true;
   if (site) { siteScene.remove(site.group); site.dispose(); }
-  site = buildSite(w, i, sites, map); current = i; siteScene.add(site.group); shared.uHaze.value = 1 / Math.max(260, w.len * 4.5); if (g !== 0) goal = 0, setGauge(0); // the ship is met under today's sea; drain it from here
+  site = buildSite(w, i, sites, map); current = i; siteScene.add(site.group); shared.uHaze.value = 1 / Math.max(260, w.len * 4.5); goal = 0; setGauge(0); drawGauge(); $('toast').classList.remove('on'); // the ship is met under today's sea; drain it from here
   document.body.classList.add('close'); fillCard(w); $('card').hidden = false; $('card').scrollTop = 0; frameSite(true); sound.bell(site.depth);
   $('veil').classList.remove('on'); busy = false;
 }
@@ -116,7 +116,7 @@ function limits() { if (site) Object.assign(controls, { minDistance: 14, maxDist
   if (site) phone() ? camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * .24, innerWidth, innerHeight) : camera.setViewOffset(innerWidth, innerHeight, 90, 0, innerWidth, innerHeight); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
 async function leave() {
   if (!site || busy) return; busy = true; sound.tap(); $('veil').classList.add('on'); await wait(calm ? 0 : 330); fly = null; controls.enabled = true;
-  siteScene.remove(site.group); site.dispose(); site = null; shared.uHaze.value = 0; current = -1; $('card').hidden = true; document.body.classList.remove('close'); limits(); setGauge(kept.g); goal = kept.g; wet = level; setCam([kept.p, kept.t]);
+  siteScene.remove(site.group); site.dispose(); site = null; shared.uHaze.value = 0; current = -1; $('card').hidden = true; document.body.classList.remove('close'); limits(); setGauge(kept.g); goal = kept.g; drawGauge(); wet = level; setCam([kept.p, kept.t]);
   $('veil').classList.remove('on'); busy = false;
 }
 function fillCard(w) {
