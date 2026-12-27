@@ -4,7 +4,7 @@
 
 Drain the ocean and see what's there. The real sea floor from New Jersey to Maine, pressed into a paper chart with a slab of sea on top. Let the water out and more than 1,500 charted wrecks come up, along with canyons, banks and land you could once have walked across. Then visit 24 named ships at true scale.
 
-**[Open it](https://quentin-drucker.github.io/shipwrecks-under-new-england/)**
+**[Open it](https://quentin-drucker.github.io/shipwrecks-under-new-england/)** · **[Watch the trailer](https://quentin-drucker.github.io/shipwrecks-under-new-england/trailer.mp4)** (20 seconds, with sound)
 
 ## What you can do
 
