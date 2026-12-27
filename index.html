@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shipwrecks Under New England</title>
+<meta name="description" content="Drain the ocean off New England in 3D. Real seafloor, more than 1,500 charted wrecks, and 24 ships you can visit at true scale.">
+<meta property="og:title" content="Shipwrecks Under New England">
+<meta property="og:description" content="Drain the ocean and see what's there.">
+<meta property="og:image" content="https://quentin-drucker.github.io/shipwrecks-under-new-england/preview.jpg">
+<meta property="og:url" content="https://quentin-drucker.github.io/shipwrecks-under-new-england/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9bcbd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c3a4e'/%3E%3Cpath d='M5 19h22M10 13v12M16 10v18M22 13v12' stroke='%23f5efdc' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="view" aria-label="3D chart of the sea off New England"></canvas>
+<div id="labels"></div>
+<div id="veil"></div>
+
+<header>
+  <h1>Shipwrecks Under<br>New England</h1>
+  <p id="tally" aria-live="off"></p>
+</header>
+
+<nav class="tools" aria-label="Tools">
+  <button id="listBtn" aria-expanded="false" aria-controls="list">Ships</button>
+  <button id="setBtn" aria-expanded="false" aria-controls="settings">Settings</button>
+  <button id="helpBtn">Help</button>
+  <button id="resetBtn">Reset</button>
+</nav>
+
+<section id="gauge" aria-label="Sea level">
+  <output id="level"><b>Today</b><span>sea level</span></output>
+  <div id="staff" role="slider" tabindex="0" aria-label="Sea level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-orientation="vertical">
+    <div id="column"></div><div id="ticks"></div><div id="knob"></div>
+  </div>
+</section>
+
+<div id="plug"><button id="drainBtn">Drain the ocean</button></div>
+<p id="toast" role="status"></p>
+
+<aside id="list" class="panel" hidden aria-label="Ships">
+  <h2>Named ships</h2><ol id="ships"></ol>
+  <p class="fine">Also on the floor: <span id="smallCount"></span> smaller wrecks from NOAA's charts. Click one for its position.</p>
+</aside>
+
+<aside id="settings" class="panel" hidden aria-label="Settings">
+  <h2>Settings</h2>
+  <div class="row"><span id="uL">Units</span><div class="pick" role="group" aria-labelledby="uL"><button data-set="units" data-val="ft">Feet</button><button data-set="units" data-val="m">Meters</button></div></div>
+  <div class="row"><span id="nL">Time</span><div class="pick" role="group" aria-labelledby="nL"><button data-set="night" data-val="0">Day</button><button data-set="night" data-val="1">Night</button></div></div>
+  <label class="row">Height of the relief <input type="range" id="relief" min="0.4" max="2" step="0.1"></label>
+  <label class="row">Draining speed <input type="range" id="speed" min="0.3" max="3" step="0.1"></label>
+  <label class="row">Size of small wrecks <input type="range" id="dots" min="0" max="2.4" step="0.1"></label>
+  <label class="row">Sound <input type="range" id="volume" min="0" max="1" step="0.05"></label>
+  <label class="row">Place names <input type="checkbox" id="places"></label>
+</aside>
+
+<article id="card" class="panel" hidden aria-label="Ship details">
+  <button id="back">← Back to the map</button>
+  <h2 id="cName"></h2><p id="cDate"></p><p id="cStory"></p>
+  <dl><div><dt>Lost</dt><dd id="cLost"></dd></div><div><dt>Length</dt><dd id="cLen"></dd></div><div><dt>Depth</dt><dd id="cDepth"></dd></div><div><dt>Now</dt><dd id="cLies"></dd></div></dl>
+  <div class="pick wide" role="group" aria-label="Show the ship"><button data-pose="lies">On the bottom</button><button data-pose="afloat">Afloat</button><button data-pose="end">Stood on end</button></div>
+  <p id="cScale"></p><p class="fine" id="cNote"></p>
+  <div class="turn"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+</article>
+
+<dialog id="welcome" aria-labelledby="wTitle">
+  <button id="closeX" aria-label="Close">×</button>
+  <h2 id="wTitle">Drain the ocean and see what's there</h2>
+  <p>This is the real sea floor from New Jersey to Maine, built from NOAA survey data. Let the water out and the shipwrecks surface, along with canyons, banks and land you could once have walked across. It is a way to see how shallow, and how crowded, these waters are.</p>
+  <div class="cols">
+    <div><h3>What you see</h3><ul>
+      <li><i class="k buoy"></i>A buoy floats over each of 24 named ships</li>
+      <li><i class="k hull"></i>Small hulls are other wrecks on NOAA's charts</li>
+      <li><i class="k tint"></i>Blue floor is shallow, cream is deeper, violet is the abyss</li>
+      <li><i class="k line"></i>Blue lines join places of equal depth</li></ul>
+      <p class="fine">Heights on the map are exaggerated. Ships up close are true to scale; their shapes are drawings based on recorded size and type.</p></div>
+    <div><h3>Computer</h3><ul class="keys">
+      <li><b>Left-drag</b> move</li><li><b>Right-drag</b> turn and tilt</li><li><b>Scroll</b> zoom</li><li><b>Click a buoy or ship</b> visit it</li><li><b>Space</b> drain or fill</li><li><b>↑ ↓</b> raise or lower the sea</li><li><b>← →</b> previous or next ship</li><li><b>Esc</b> back to the map</li></ul></div>
+    <div><h3>Phone or tablet</h3><ul class="keys">
+      <li><b>One finger</b> move</li><li><b>Two fingers</b> turn and tilt</li><li><b>Pinch</b> zoom</li><li><b>Tap a buoy or ship</b> visit it</li><li><b>Drag the scale</b> set the sea level</li></ul></div>
+  </div>
+  <button id="start" class="go" autofocus>Start exploring</button>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

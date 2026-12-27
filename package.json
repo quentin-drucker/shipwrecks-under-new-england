@@ -1,0 +1,21 @@
+{
+  "name": "shipwrecks-under-new-england",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Drain the ocean off New England and see the real seafloor and the wrecks on it.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/sofia-sans": "^6.0.0",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
